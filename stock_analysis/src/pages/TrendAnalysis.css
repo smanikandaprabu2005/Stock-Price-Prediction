@@ -1,0 +1,357 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #000; /* Changed to black */
+  }
+  
+  /* Container styling */
+  /* Add these animations at the top */
+  @keyframes fadeInScale {
+    0% {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  @keyframes slideInFromTop {
+    0% {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideInFromLeft {
+    0% {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  /* Modify existing styles */
+  .p-6 {
+    padding: 1.5rem;
+    padding-left: 1rem;
+    background: linear-gradient(90deg, #a5d9f6, #e315d21c);
+    animation: fadeInScale 0.8s ease-out;
+  }
+  
+  h1 {
+    font-size: 2rem;
+    color: #000;
+    text-align: center;
+    animation: slideInFromTop 0.6s ease-out;
+    letter-spacing: 1px;
+  }
+  
+  .flex {
+    display: flex;
+    animation: slideInFromLeft 0.8s ease-out;
+  }
+  
+  .grid > div {
+    background-color: rgb(248, 248, 248);
+    padding: 1.25rem;
+    border-radius: 0.375rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    animation: fadeInScale 0.6s ease-out forwards;
+    animation-delay: calc(var(--card-index) * 0.2s);
+  }
+  
+  /* Add this to create a staggered animation for grid items */
+  .grid > div:nth-child(1) { --card-index: 1; }
+  .grid > div:nth-child(2) { --card-index: 2; }
+  .grid > div:nth-child(3) { --card-index: 3; }
+  .grid > div:nth-child(4) { --card-index: 4; }
+  .flex-col {
+    flex-direction: column;
+  }
+  
+  .md\\:flex-row {
+    flex-direction: row;
+  }
+  
+  .items-center {
+    align-items: center;
+  }
+  
+  .justify-center {
+    justify-content: center;
+  }
+  
+  .gap-4 {
+    gap: 1rem;
+  }
+  
+  .mb-4 {
+    margin-bottom: 1rem;
+  }
+  
+  .mb-6 {
+    margin-bottom: 1.5rem;
+  }
+  
+  .text-3xl {
+    font-size: 1.875rem;
+    /*color: #ffffff; /* Changed to black */
+    padding-bottom: 15px;
+  }
+  
+  .font-bold {
+    font-weight: bold;
+  }
+  
+  /* Dropdown select styles */
+  select {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    background-color: rgb(255, 255, 255);
+    /*color: #ffffff; /* Added to ensure text is black */
+  }
+  
+  select:focus {
+    outline: none;
+    border-color: #e5e9e5;
+    box-shadow: 0 0 0 1px #f0f0f0;
+  }
+  
+  /* Date input styles */
+  input[type="date"] {
+    padding: 0.375rem;
+    border: 1px solid #ccc;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+   /* background-color: rgb(86, 83, 83);
+   /* color: #ffffff; /* Added to ensure text is black */
+  }
+  
+  input[type="date"]:focus {
+    outline: none;
+    border-color: #f3f7f3;
+    box-shadow: 0 0 0 1px #f2f4f2;
+  }
+  
+  /* Label styles */
+  label {
+    font-size: 0.875rem;
+    color: #000; /* Changed to black */
+    font-weight: medium;
+  }
+  
+  /* KPI Cards styling */
+  .grid {
+    display: grid;
+  }
+  .grids{
+    display: grid;
+  }
+  
+  .grid-cols-1 {
+    grid-template-columns: 1fr;
+  }
+  .grids-cols-1 {
+    grid-template-columns: 1fr;
+  }
+  
+  .md\\:grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .gap-6 {
+    gap: 1.5rem;
+  }
+  
+  /* Card container */
+  .grid > div {
+    background-color: rgb(248, 248, 248);
+    padding: 1.25rem;
+    border-radius: 0.375rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  .grids > div {
+    background-color: rgb(248, 248, 248);
+    padding: 1.25rem;
+    border-radius: 0.375rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Card header (title) */
+  h2 {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #000; /* Changed to black */
+  }
+  
+  /* Stock chart and other chart cards */
+  .StockChart, .AreaChartCard, .BarChartCard, .ScatterChartCard {
+    height: 100%;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+  
+  .StockChart:hover, .AreaChartCard:hover, .BarChartCard:hover, .ScatterChartCard:hover {
+    transform: translateY(-5px) translateZ(20px) rotateX(2deg);
+    filter: drop-shadow(0 15px 25px rgba(0, 140, 254, 0.2));
+  }
+  
+  /* Chart container specific styles */
+  .recharts-wrapper {
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+  }
+  
+  .recharts-wrapper:hover {
+    transform: scale(1.02) translateZ(10px);
+    filter: brightness(1.05) contrast(1.02);
+  }
+  
+  /* Chart line animations */
+  .recharts-line-curve {
+    transition: stroke-dashoffset 1s ease-out;
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 2000;
+    animation: drawLine 1.5s ease-out forwards;
+  }
+  
+  @keyframes drawLine {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  
+  .text-sm {
+    color: #131313; /* Changed to black */
+    padding: 5px;
+  }
+  
+  .text-ss{
+    /*color: #ffffff; /* Changed to black */
+    padding: 7px;
+  }
+  
+  /* Responsive adjustments */
+  @media (min-width: 768px) {
+    .flex {
+      flex-direction: row;
+    }
+  
+    .grid-cols-1 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  @media (max-width: 767px) {
+    .flex-col {
+      flex-direction: column;
+    }
+  
+    .gap-4 {
+      gap: 0.5rem;
+    }
+  }
+  
+  @keyframes advancedGlow {
+    0% {
+      box-shadow: 
+        0 0 15px rgba(49, 130, 206, 0.3),
+        0 0 30px rgba(128, 90, 213, 0.2);
+    }
+    50% {
+      box-shadow: 
+        0 0 25px rgba(49, 130, 206, 0.5),
+        0 0 40px rgba(128, 90, 213, 0.3);
+    }
+    100% {
+      box-shadow: 
+        0 0 15px rgba(49, 130, 206, 0.3),
+        0 0 30px rgba(128, 90, 213, 0.2);
+    }
+  }
+  
+  .grid > div {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+  }
+  .grid > div::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    opacity: 0;
+    background: linear-gradient(90deg, #0099f8, #df75ff);
+    transition: opacity 0.3s ease;
+  }
+  .grid > div:hover {
+    transform: translateY(-15px);
+  }
+  
+  .grid > div:hover::before {
+    opacity: 1;
+  }
+  
+  .search-button {
+    background: linear-gradient(45deg, #3182ce, #805ad5);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(49, 130, 206, 0.2);
+  }
+  
+  .search-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: 0.5s;
+  }
+  
+  .search-button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(49, 130, 206, 0.4);
+    background: linear-gradient(45deg, #4299e1, #9f7aea);
+  }
+  
+  .search-button:hover::before {
+    left: 100%;
+  }
+  
+  .search-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 5px 15px rgba(49, 130, 206, 0.3);
+  }
+
